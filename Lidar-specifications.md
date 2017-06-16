@@ -1,3 +1,8 @@
+|Location|Tiles|
+|--------|-----|
+|Bronx|14S13E01,14S14E06|
+|High School|14S14E06,14S14E05,14S14E07,14S14E08,14S14E09,14S14E18,14S14E17|
+
 |Year|Vendor Lidar Report|Ground Survey Report|
 |----|-------------------|--------------------|
 |2008|  |  |
