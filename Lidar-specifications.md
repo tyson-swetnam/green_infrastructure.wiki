@@ -10,9 +10,9 @@
 
 |Year|Vendor Lidar Report|Ground Survey Report|
 |----|-------------------|--------------------|
-|2008|  |  |
-|2011| [Sanborn lidar campaign 2011](http://de.cyverse.org/dl/d/43928A39-979D-4136-B112-06BAC7D0DE70/PAG2011_LidarCampaign_ReportofSurvey_2_17_12.pdf)|[Pima County 2012 Vertical Accuracy Report](http://de.cyverse.org/dl/d/A539EFFA-C8CD-4704-A751-1DD9F48E6160/PAG2011_LidarVerticalAccuracy_Report.pdf)|
-|2015|  |  |
+|2008|[Sanborn](http://de.cyverse.org/dl/d/71FADC09-65E6-44EE-BA9C-D586AA79659D/Final_LiDAR_Report_PAG2008_v2.pdf)|[PAG](http://de.cyverse.org/dl/d/C56AE8B8-4DF3-4C4D-9C83-236EB1756608/PAG2008_Horiz_Vert_Accuracy_Surveyor_Certification.pdf) |
+|2011|[Sanborn](http://de.cyverse.org/dl/d/43928A39-979D-4136-B11a2-06BAC7D0DE70/PAG2011_LidarCampaign_ReportofSurvey_2_17_12.pdf)|[PAG](http://de.cyverse.org/dl/d/A539EFFA-C8CD-4704-A751-1DD9F48E6160/PAG2011_LidarVerticalAccuracy_Report.pdf)|
+|2015|[Sanborn](http://de.cyverse.org/dl/d/5BA11749-6624-46BD-BCE8-CBA9283AA3D7/2015_LiDAR_Accuracy_Assessment.pdf)|[PAG](http://de.cyverse.org/dl/d/5A91FB92-38B7-4447-B76C-709C27E5112B/PAG_2015_LiDARQAQC_Report.pdf)|
 
 |Year|Sensor|Pulse Rate (kHz)|Divergence (mrad @1/e)|Height AGL (m)|Pulse Footprint (cm)|
 |----|------|----------------|----------------------|--------------|--------------------|
