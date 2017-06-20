@@ -11,7 +11,7 @@ Urbanization alters the hydrologic and ecological processes affecting vegetation
 
 ### Using QGIS to categorize tree data
 - Identify GI locations. GPS locations of GI within Bronx wash and High School wash received from [Jack Anderson]() and [Tyler Rockhill](http://has.arizona.edu/people/tyler-k-rockhill)
-- Identify GPS coordinate boundaries for areas that would benefit from the GI. Any trees within these boundaries will be considered as trees in presence of GI. Trees not within these boundaries will be considered trees absent of GI. 
+- Identify GPS coordinate boundaries for areas that would benefit from the GI. Use buffer feature in QGIS but need to determine appropriate buffer size. Any trees within the buffer boundaries will be considered as trees in presence of GI. Trees not within these boundaries will be considered trees absent of GI. 
 
 ### Comparing tree growth
 - Identify tree growth within GI boundaries and outside GI boundaries (be more specific)
