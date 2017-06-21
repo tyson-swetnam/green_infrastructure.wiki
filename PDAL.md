@@ -90,7 +90,7 @@ Reprojecting the data into metric...
 
 The data are in units of International Feet, projection is Arizona Central State Plane.
 
-### DEM creation
+## DEM creation
 
 First,  I stripped out the LAS ground classified points "class = 2" using libLAS `las2las`:
 
@@ -107,10 +107,21 @@ docker run -v ${PWD}:/data pdal/pdal:1.5 pdal pipeline /data/gdal_ground.json
 gdal_ground.json
 
 ```
-
+{
+    "pipeline":[
+    "/data/bronx_ldry08_ground.las",
+    {
+      "resolution": 3,
+      "radius": 4.5,
+      "filename":"/data/bronx_azstpln_ift_1ft_dem_08.tif",
+      "output_type":"mean",
+      "window_size": 60
+    }
+  ]
+}
 ```
 
-### DTM Creation
+## DTM Creation
 
 Following a similar procedure as the DEM generation I created digital surface models, this time using the full (filtered) cloud.
 
