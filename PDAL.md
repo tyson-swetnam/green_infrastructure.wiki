@@ -56,28 +56,32 @@ merge_hsw_y15.json:
 
 ## Outlier removal
 
-I used PDAL to remove the outliers
+I used PDAL to remove the outliers. Outliers are already classified in the point cloud with classes >7, so I used a flag (`filters.range`) to remove those first.
 
 ```
-docker run -v ${PWD}:/data pdal/pdal:1.5 pdal pipeline /data/outlier_hsw_y15.json
+docker run -v ${PWD}:/data pdal/pdal:1.5 pdal pipeline /data/outlier.json
 ```
 
-outlier_hsw_y15.json:
+outlier.json:
 
 ```
 {
   "pipeline":[
-    "/data/high_school_wash_ldry15.las",
+    "/data/bronx_ldry15.las",
     {
       "type":"filters.outlier",
       "method":"statistical",
       "mean_k":12,
       "multiplier":2.2
     },
-    "/data/high_school_wash_ldry15_filt.las"
+    {
+      "type":"filters.range",
+      "limits":"Classification![7:18]"
+    },
+
+    "/data/bronx_ldry15_filt.las"
   ]
 }
-
 ```
 
 ## Conversion
@@ -106,16 +110,26 @@ gdal_ground.json
 
 ```
 
-### DSM Creation
+### DTM Creation
 
 Following a similar procedure as the DEM generation I created digital surface models, this time using the full (filtered) cloud.
 
 ```
-docker run -v ${PWD}:/data pdal/pdal:1.5 pdal pipeline /data/gdal_dsm.json
+docker run -v ${PWD}:/data pdal/pdal:1.5 pdal pipeline /data/gdal_dtm.json
 ```
 
-gdal_dsm.json
+gdal_dtm.json
 
 ```
-
+{
+    "pipeline":[
+        "/data/bronx_ldry15_filt.las",
+        {
+            "type":"writers.gdal",
+            "resolution": 3,
+            "filename":"/data/bronx_azstpln_ift_3ft_dtm_y15.tif",
+            "output_type":"max"
+        }
+    ]
+}
 ```
