@@ -1,12 +1,18 @@
 # Pre-processing
 
-Before working with the point cloud data we wanted to
+Before working with the point cloud data we wanted to:
 
-1) Merge tiles for each watershed
+1) Merge the 1<sup>2</sup> mi tiles for each of the two watersheds
+
+   * this was done by hand - but it could be automated
 
 2) Remove outliers
 
+   * Use PDAL to filter outlier points
+
 3) Convert units to metric
+
+   * this step is optional in the pre-processing or post-processing
 
 
 ## Merge
