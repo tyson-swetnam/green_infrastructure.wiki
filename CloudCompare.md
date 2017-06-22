@@ -8,4 +8,4 @@ We can calculate absolute height above ground directly from the data (using the 
 
 # M3C2
 
-The [Multiscale Model to Model Cloud Comparison (M3C2)](http://www.cloudcompare.org/doc/wiki/index.php?title=M3C2_(plugin)) we can calculate changes in the vertical, horizontal, or multi-scale direction. 
+With the [Multiscale Model to Model Cloud Comparison (M3C2)](http://www.cloudcompare.org/doc/wiki/index.php?title=M3C2_(plugin)) we can calculate changes in the vertical, horizontal, or multi-scale direction. 
