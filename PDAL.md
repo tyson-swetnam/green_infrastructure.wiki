@@ -17,7 +17,7 @@ Before working with the point cloud data we wanted to:
 
 ## Merge
 
-Merging the Bronx Wash tiles
+Merging the Bronx Wash tiles, we used a command line interface (CLI) as well as the PDAL `pipeline` processing option.
 
 ```
 docker run -v ${PWD}:/data pdal/pdal:1.5 pdal merge /data/14S13E01_LDRY08.las /data/14S14E06_LDRY08.las /data/bronx_ldry08.las
@@ -28,13 +28,13 @@ docker run -v ${PWD}:/data pdal/pdal:1.5 pdal merge /data/14S13E01_LDRY15.las /d
 ```
 
 
-Merging the High School Wash tiles
+Merging the High School Wash tiles:
 
 ```
 docker run -v ${PWD}:/data pdal/pdal:1.5 pdal merge /data/14S14E05_LDRY15.las /data/14S14E06_LDRY15.las /data/14S14E07_LDRY15.las /data/14S14E08_LDRY15.las /data/14S14E09_LDRY15.las /data/14S14E17_LDRY15.las /data/14S14E18_LDRY15.las /data/high_school_ldry15.las
 ```
 
-Alternately, I can use a `pipeline` with `*.json`
+Alternately, we can use a `pipeline` with `*.json`
 
 ```
 docker run -v ${PWD}:/data pdal/pdal:1.5 pdal pipeline /data/merge_hsw_y15.json
