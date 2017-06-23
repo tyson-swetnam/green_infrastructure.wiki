@@ -1,4 +1,6 @@
-I can move files using iRODS
+To move large files we are using iRODS. 
+
+The project data are currently hosted on the CyVerse DataStore.
 
 [Using iCommands](https://pods.iplantcollaborative.org/wiki/display/DS/Using+iCommands)
 
