@@ -4,11 +4,11 @@ Before working with the point cloud data we wanted to:
 
 1) Merge the 1<sup>2</sup> mi tiles for each of the two watersheds
 
-   * this was done by hand - but it could be automated
+   * this was done by hand - but it could be automated, i.e. a script which uses a watershed polygon to select which tiles to merge.
 
 2) Remove outliers
 
-   * Use PDAL to filter outlier points
+   * Use PDAL to remove outlier points
 
 3) Convert units to metric
 
@@ -17,7 +17,9 @@ Before working with the point cloud data we wanted to:
 
 ## Merge
 
-Merging the Bronx Wash tiles, we used a command line interface (CLI) as well as the PDAL `pipeline` processing option.
+Merging the Bronx Wash tiles, we used a command line interface (CLI) with the PDAL `pipeline` processing option.
+
+PDAL (v1.5) was run in [Docker](https://www.pdal.io/development/docker.html) containers. The `-v ${PWD}:/data` adds the present working directory to the Docker container as a volume called `/data/`, and starting the `pdal/pdal:1.5` [hub.docker.com container](https://hub.docker.com/r/pdal/pdal/), executing the `merge` command with two las files in the `/data/` directory.
 
 ```
 docker run -v ${PWD}:/data pdal/pdal:1.5 pdal merge /data/14S13E01_LDRY08.las /data/14S14E06_LDRY08.las /data/bronx_ldry08.las
@@ -26,7 +28,6 @@ docker run -v ${PWD}:/data pdal/pdal:1.5 pdal merge /data/14S13E01_LDRY08.las /d
 ```
 docker run -v ${PWD}:/data pdal/pdal:1.5 pdal merge /data/14S13E01_LDRY15.las /data/14S14E06_LDRY15.las /data/bronx_ldry15.las
 ```
-
 
 Merging the High School Wash tiles:
 
@@ -98,13 +99,17 @@ The data are in units of International Feet, projection is Arizona Central State
 
 ## DEM creation
 
-First,  I stripped out the LAS ground classified points "class = 2" using libLAS `las2las`:
+First,  I stripped out LAS ground classified points "class = 2" using libLAS `las2las` in the CLI:
 
 ```
+cd /home/tswetnam/Downloads/High_School/
+
 las2las -i high_school_wash_ldry15.las -o high_school_wash_ldry15_ground.las --keep-classes 2
 ```
 
 Next, I produced a series of DEMs using PDAL's [writer.gdal](https://www.pdal.io/stages/writers.gdal.html) pipeline.
+
+For the final models I used a cell size of `3`, which in the units of data are international feet. The method was an average elevation for the bare earth (ground classified = 2) DEM surface. 
 
 ```
 docker run -v ${PWD}:/data pdal/pdal:1.5 pdal pipeline /data/gdal_ground.json
