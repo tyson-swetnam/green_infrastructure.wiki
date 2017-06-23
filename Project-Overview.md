@@ -18,12 +18,16 @@ Urbanization alters hydrological and ecological processes, which in turn have ne
    * GPS locations of GI within Bronx wash and High School wash received from [Jack Anderson]() and [Tyler Rockhill](http://has.arizona.edu/people/tyler-k-rockhill)
 
 * Identify GPS coordinate boundaries for areas that would benefit from the GI. 
-   * Use buffer feature in QGIS. Dimensions of GI provided along with coordinates. Buffer of approximately 3 meters around GI would be appropriate. 
-   * Any trees within the buffer boundaries will be considered as trees in presence of GI. Clipping tool could be used to separate trees. 
-   * Trees not within these boundaries will be considered trees absent of GI. 
+   * Create shapefile that maps out boundaries of GI. Appropriate buffer from the GI is about 3 meters.  
+   * Any trees within this shapefile will be considered as trees in presence of GI. 
+   * Create shapefile that maps out wash boundaries with the GI boundaries being excluded. 
+   * Trees within second shapefile will be considered trees absent of GI. 
 
 4) Comparing tree growth / loss
 
-* Identify tree growth within GI boundaries and outside GI boundaries (be more specific)
+* In QGIS, subtract 2008 canopy height models from 2015 for both washes. This creates height difference models.
+* Use clipping tool to separate portions of height models within GI boundaries.
+* Use clipping tool to separate portions of height models not within GI boundaries. 
+* This cliping of the height models will group tree growth/loss data into the categories of GI present and GI absent. 
 * Statistical analysis will determine whether a significant difference in tree growth exists between the two categories. 
    * Most likely will be done using a two sample t-test in R. 
