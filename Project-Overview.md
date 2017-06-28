@@ -15,19 +15,33 @@ Urbanization alters hydrological and ecological processes, which in turn have ne
 
 * Identify GI locations. 
 
-   * GPS locations of GI within Bronx wash and High School wash received from [Jack Anderson]() and [Tyler Rockhill](http://has.arizona.edu/people/tyler-k-rockhill)
+   * GPS locations of GI within Bronx wash and High School wash received from [Jack Anderson]() and [Tyler Rockhill](http://has.arizona.edu/people/tyler-k-rockhill). Coordinates given in WGS 84 and dimensions given in meters. 
+   * Convert dimensions into feet. Save all data as csv file for each watershed
 
-* Identify GPS coordinate boundaries for areas that would benefit from the GI. 
-   * Create shapefile that maps out boundaries of GI. Appropriate buffer from the GI is about 3 meters.  
-   * Any trees within this shapefile will be considered as trees in presence of GI. 
-   * Create shapefile that maps out wash boundaries with the GI boundaries being excluded. 
-   * Trees within second shapefile will be considered trees absent of GI. 
+
+* Identify GI coordinate points in QGIS
+   * Choose "Add Delimited Text Layer"
+   * Select csv file for desired watershed. Choose "Point Coordinates". Select Longitude column for "X field" and Latitude column for "Y field". Select WGS 84 for CRS
+
+* Convert GI coordinate system
+   * Save GI point layers as a shapefile. Select current CRS (WGS 84)
+   * Save shapefile again as another shapefile. Select desired CRS. Want to choose same CRS as raster layers that will be used. For this project the chosen CRS is EPSG 2223 which is in units of feet. This shapefile is now the GI coordinate vector layer
+
+* Identify GI dimensions
+   * Select "rectangles, ovals, diamonds (variable)" tool. Select GI coordinate vector layer. Choose rectangle as shape. There are options for "width field" and "length field". Choose either width or length for these field so that rectangles will be parallel with streets. 
+
+* Identify GI boundaries
+   * Under Vector tab, select "Geoprocessing Tools", then select "Fixed distance buffer". Choose vector layer for the GI dimensions. Distance will be in feet due to chosen coordinate system. Distance of 10 feet is an appropriate buffer for GI boundaries. Save buffer as a shapefile. This creates boundaries for trees that will utilize GI. 
+
+* Identify boundaries for trees with no GI
+   * Save GI boundaries as another shapefile. This allows for identical boundary sizes.
+   * Select all polygons within this shapefile using selection tool
+   * Using move feature, shift all polygons (decide best option for shift placement). Keep within same street block if possible
+   * If any of these polygons still overlap GI boundary polygons, individually move these in the same manner. Still trying to keep within same street block
 
 4) Comparing tree growth / loss
 
 * In QGIS, subtract 2008 canopy height models from 2015 for both washes. This creates height difference models.
-* Use clipping tool to separate portions of height models within GI boundaries.
-* Use clipping tool to separate portions of height models not within GI boundaries. 
-* This cliping of the height models will group tree growth/loss data into the categories of GI present and GI absent. 
-* Statistical analysis will determine whether a significant difference in tree growth exists between the two categories. 
-   * Most likely will be done using a two sample t-test in R. 
+   * Using "Zonal Statistics" tool, select height difference model raster and one of the boundary layers (GI or no GI). This creates a new layer that has statistics for raster within each polygon of boundary layer
+   * Save statistics vector layer as a csv file
+   * Repeat same process for second boundary layer
