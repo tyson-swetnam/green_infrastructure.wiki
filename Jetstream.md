@@ -99,3 +99,32 @@ At this point you're ready to start working with Docker containers on the VM.
 * [PDAL](https://github.com/tyson-swetnam/green_infrastructure/wiki/PDAL)
 
 
+## Resetting user passwords or creating new users
+
+You should reset the password for the `user_name` and `root`:
+
+```
+sudo passwd <user_name here>
+```
+To add a `new_user_name`:
+
+```
+sudo adduser <new_user_name>
+```
+Logging in as the ```root``` super user you can give the new user ```sudo``` priveleges
+
+``` 
+su 
+```
+
+On CentOS:
+```
+usermod -aG wheel <new_user_name>
+```
+
+On Ubuntu:
+```
+usermod -aG sudo <new_user_name> 
+```
+
+
