@@ -41,7 +41,17 @@ Urbanization alters hydrological and ecological processes, which in turn have ne
 
 4) Comparing tree growth / loss
 
-* In QGIS, subtract 2008 canopy height models from 2015 for both washes. This creates height difference models.
+* Gather data on height differences in QGIS
+   * Subtract 2008 canopy height models from 2015 for both washes. This creates height difference models.
    * Using "Zonal Statistics" tool, select height difference model raster and one of the boundary layers (GI or no GI). This creates a new layer that has statistics for raster within each polygon of boundary layer
    * Save statistics vector layer as a csv file
    * Repeat same process for second boundary layer
+
+* Perform Statistical Analysis
+   * Open csv files in Excel. There will be a several lists of statistical values, including one for "mean" values. This represents the average change in height within each polygon in the boundary layer
+   * Open [Data analysis](https://support.office.com/en-us/article/Load-the-Analysis-ToolPak-6a63e598-cd6d-42e3-9317-6b40ba1a66b4) add-in and select "t-Test: Two-sample Assuming Unequal Variances"
+   * Select no GI mean values as data for variable one, and GI mean values for variable two.
+   * Select alpha value of 0.05 for 95% confidence interval then click "okay"
+   * A table will be created with the mean, variance and observations for each variable. The table will also include P values for a one tail and two tail t-test. 
+   * One-tail tests whether the probability of GI mean height difference will either be greater than or less no GI mean height difference, but not both. On the other hand, the two-tail tests the probability of both.
+   * To reject the null for one tail, the P value must be less than 0.05. For two tail, the P value must be less than 0.025. 
