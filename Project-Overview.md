@@ -27,18 +27,14 @@ Urbanization alters hydrological and ecological processes, which in turn have ne
    * Save GI point layers as a shapefile. Select current CRS (WGS 84)
    * Save shapefile again as another shapefile. Select desired CRS. Want to choose same CRS as raster layers that will be used. For this project the chosen CRS is EPSG 2223 which is in units of feet. This shapefile is now the GI coordinate vector layer
 
-* Identify GI dimensions
-   * Select "rectangles, ovals, diamonds (variable)" tool. Select GI coordinate vector layer. Choose rectangle as shape. There are options for "width field" and "length field". Choose either width or length for these field so that rectangles will be parallel with streets. 
-
 * Identify GI boundaries
-   * Under Vector tab, select "Geoprocessing Tools", then select "Fixed distance buffer". Choose vector layer for the GI dimensions. Distance will be in feet due to chosen coordinate system. Distance of 10 feet is an appropriate buffer for GI boundaries. Save buffer as a shapefile. This creates boundaries for trees that will utilize GI. 
-
+   * GI is installed to benefit a whole street/block not just the nearest trees. Boundaries will be focused around streets.
+   * Use “add feature” tool to create rectangles the length of the street block where GI is located and 50 ft thick. If possible, keep boundaries along streets. If GI is not by street, use same method for dimensions except place rectangle with GI centered.
+ 
 * Identify boundaries for trees with no GI
-   * Save GI boundaries as another shapefile. This allows for identical boundary sizes.
-   * Select all polygons within this shapefile using selection tool
-   * Using move feature, shift all polygons (decide best option for shift placement). Keep within same street block if possible
-   * If any of these polygons still overlap GI boundary polygons, individually move these in the same manner. Still trying to keep within same street block
-
+   * Create new shapefile. Use same method as GI to create rectangles except the locations should be shifted about 1 to 2 streets over from the GI boundaries. Create same number of polygons as there are for GI boundaries.
+   * Ensure areas chosen for no GI have minimal environmental differences except presence/absence of GI (industrial area, minimal trees, parks/campuses that would be heavily irrigated)
+ 
 4) Comparing tree growth / loss
 
 * Gather data on height differences in QGIS
